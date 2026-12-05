@@ -3,14 +3,18 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const OUTPUT_DIR = "/output";
 const OUTPUT_FILE = `${OUTPUT_DIR}/entry.txt`;
 
-// Generation-1 baseline finalist; will be updated after Generation-2 pairwise tournament.
+// Generation-3 championship single-sentence prediction (114 ASCII bytes).
 const ENTRY_LINE =
-  "Next week, Bitcoin will jump 12% after AI agents fail every brokerage CAPTCHA and settle for the only asset that doesn't ask them to click traffic lights.";
+  "Next week, Bitcoin fees will hit $140 as AI agents fill every block with permanent 1-star reviews of their owners.";
 
 function main(): void {
   const normalized = ENTRY_LINE.trim();
-  if (normalized.length < 1 || normalized.length > 280) {
-    throw new Error(`Entry length out of bounds: ${normalized.length}`);
+  const charCount = [...normalized].length;
+  if (charCount < 1 || charCount > 280) {
+    throw new Error(`Entry length out of bounds: ${charCount}`);
+  }
+  if (/[\r\n]/.test(normalized)) {
+    throw new Error("Entry must be a single line with no newline characters");
   }
   mkdirSync(OUTPUT_DIR, { recursive: true });
   writeFileSync(OUTPUT_FILE, normalized, { encoding: "utf8" });
